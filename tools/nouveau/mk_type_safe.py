@@ -17,7 +17,8 @@ else:
     CAP = [(0.4, 1.62, "כל הזמרים שרים…"), (2.16, 2.95, "חוץ מאחד"), (3.83, 4.56, "מי שותק?"), (5.59, 7.0, "תגיבו איפה")]
     BADGE = "The Noise"
 COLS, ROWS = 6, 8
-CX = 490  # centre de la zone sûre plein écran (x 110..870)
+CX = 500  # centre de la grille (x 150..850, hors icônes à droite)
+TX = 540  # centre des titres / sous-titres (zone sûre x 151..929)
 GX0, GY0, GX1, GY1 = 150, 590, 850, 1390
 CW, CH = (GX1 - GX0) / COLS, (GY1 - GY0) / ROWS
 random.seed(21 if V == "ruche" else 8)
@@ -61,9 +62,9 @@ def frame(t):
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
     # title
     k = ease(t / 0.25)
-    d.rounded_rectangle((110, 305 + (1 - k) * -40, 870, 485 + (1 - k) * -40), 40, fill=BLK)
+    d.rounded_rectangle((150, 305 + (1 - k) * -40, 930, 485 + (1 - k) * -40), 40, fill=BLK)
     for j, l in enumerate(TITLE.split("\n")):
-        rtl(d, (CX, 355 + j * 84 + (1 - k) * -40), l, F(84), YEL)
+        rtl(d, (TX, 355 + j * 84 + (1 - k) * -40), l, F(84), YEL)
     # panel
     d.rounded_rectangle((GX0 - 20, GY0 - 14, GX1 + 20, GY1 + 14), 32, fill=PANEL, outline=BLK, width=8)
     for c in range(COLS):
@@ -77,16 +78,16 @@ def frame(t):
             cx = GX1 - CW * (c + .5); cy = GY0 + CH * (r + .5)
             draw_cell(d, cx, cy, c, r, t)
     # badge
-    d.rounded_rectangle((CX - 150, 222, CX + 150, 290), 34, fill=YEL if V == "noise" else (7, 94, 84))
-    rtl(d, (CX, 256), BADGE, F(40), BLK if V == "noise" else "white")
+    d.rounded_rectangle((TX - 150, 222, TX + 150, 290), 34, fill=YEL if V == "noise" else (7, 94, 84))
+    rtl(d, (TX, 256), BADGE, F(40), BLK if V == "noise" else "white")
     # captions
     for a, b, tx in CAP:
         if a <= t < b:
             k = ease((t - a) / 0.15)
             w = 80 + len(tx) * 28
             y = 1425 + (1 - k) * 30
-            d.rounded_rectangle((CX - w / 2, y, CX + w / 2, y + 108), 40, fill=YEL if tx.startswith("תגיבו") or tx.startswith("שלחו") else "white", outline=BLK, width=6)
-            rtl(d, (CX, y + 54), tx, F(54), BLK)
+            d.rounded_rectangle((TX - w / 2, y, TX + w / 2, y + 108), 40, fill=YEL if tx.startswith("תגיבו") or tx.startswith("שלחו") else "white", outline=BLK, width=6)
+            rtl(d, (TX, y + 54), tx, F(54), BLK)
     return im
 
 if __name__ == "__main__":
